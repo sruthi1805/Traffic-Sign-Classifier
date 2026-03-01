@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Traffic Sign Classifier</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #1f4037, #99f2c8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            width: 400px;
+            color: white;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        input[type="file"] {
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 25px;
+            background-color: #00c6ff;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #0072ff;
+            transform: scale(1.05);
+        }
+
+        .prediction {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        img {
+            margin-top: 15px;
+            border-radius: 10px;
+            width: 200px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🚦 Traffic Sign Classifier</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="image" required>
+        <br>
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction %}
+        <div class="prediction">
+            Prediction: {{ prediction }}
+        </div>
+
+        <img src="{{ image }}">
+
+        <!-- 🔊 Voice Feature -->
+        <script>
+            let msg = new SpeechSynthesisUtterance(
+                "The traffic sign is {{ prediction }}"
+            );
+            window.speechSynthesis.speak(msg);
+        </script>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
